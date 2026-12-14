@@ -40,7 +40,7 @@
     "@reaatech/llm-judge-types": "workspace:*",
     "@reaatech/llm-judge-engine": "workspace:*",
     "@reaatech/llm-judge-templates": "workspace:*",
-    "pino": "^10.3.1"
+    "pino": "^10.4.0"
   },
   "devDependencies": {
     "@types/node": "^25.9.2",
