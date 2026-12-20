@@ -58,7 +58,7 @@ export class CalibrationMetrics {
       const actual = categorize(label);
       const row = matrix[pred];
       const col = row?.[actual];
-      if (col !== undefined && row) row[actual] = col + 1;
+      if (col !== undefined && row) row.splice(actual, 1, col + 1);
     }
 
     return { matrix, categories, thresholds };

@@ -39,6 +39,11 @@ describe('@reaatech/llm-judge-templates', () => {
     expect(cleanAndParse).toBeDefined();
   });
 
+  it('parses fallback scores with bounded linear processing', () => {
+    expect(parseFallback('rating: 0.8').score).toBe(0.8);
+    expect(parseFallback('score'.repeat(100_000)).score).toBe(0.5);
+  });
+
   it('should export parseFallback', () => {
     expect(parseFallback).toBeDefined();
   });
