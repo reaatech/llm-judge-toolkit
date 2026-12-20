@@ -56,78 +56,78 @@ console.log(report);
 
 Static class for computing calibration statistics.
 
-| Method | Description |
-|--------|-------------|
-| `cohensKappa(judgments, humanLabels)` | Cohen's kappa inter-rater reliability coefficient |
-| `confusionMatrix(judgments, humanLabels, thresholds?)` | 3-class confusion matrix |
-| `accuracy(confusionMatrix)` | Overall accuracy from confusion matrix |
-| `precisionRecallF1(confusionMatrix, positiveClass?)` | Precision, recall, and F1 score |
-| `generateReport(judgments, humanLabels)` | Full `CalibrationReport` with all metrics |
+| Method                                                 | Description                                       |
+| ------------------------------------------------------ | ------------------------------------------------- |
+| `cohensKappa(judgments, humanLabels)`                  | Cohen's kappa inter-rater reliability coefficient |
+| `confusionMatrix(judgments, humanLabels, thresholds?)` | 3-class confusion matrix                          |
+| `accuracy(confusionMatrix)`                            | Overall accuracy from confusion matrix            |
+| `precisionRecallF1(confusionMatrix, positiveClass?)`   | Precision, recall, and F1 score                   |
+| `generateReport(judgments, humanLabels)`               | Full `CalibrationReport` with all metrics         |
 
 ### CalibrationRunner
 
-| Constructor Option | Type | Description |
-|-------------------|------|-------------|
-| `engine` | `JudgmentEngine` | Engine to evaluate examples |
-| `criteria` | `EvaluationCriteria` | Criteria to calibrate against |
-| `concurrency` | `number` | Parallel evaluations (default 3) |
-| `onProgress` | `(completed, total) => void` | Progress callback |
+| Constructor Option | Type                         | Description                      |
+| ------------------ | ---------------------------- | -------------------------------- |
+| `engine`           | `JudgmentEngine`             | Engine to evaluate examples      |
+| `criteria`         | `EvaluationCriteria`         | Criteria to calibrate against    |
+| `concurrency`      | `number`                     | Parallel evaluations (default 3) |
+| `onProgress`       | `(completed, total) => void` | Progress callback                |
 
-| Method | Description |
-|--------|-------------|
+| Method  | Description                                              |
+| ------- | -------------------------------------------------------- |
 | `run()` | Execute calibration and return `CalibrationRunnerResult` |
 
 ### DatasetManager
 
-| Constructor | Description |
-|-------------|-------------|
+| Constructor                        | Description                                          |
+| ---------------------------------- | ---------------------------------------------------- |
 | `new DatasetManager(datasetsDir?)` | Optional custom directory for calibration JSON files |
 
-| Method | Description |
-|--------|-------------|
-| `load(criteria)` | Load dataset JSON (`faithfulness.json`, etc.) |
-| `loadAll()` | Load all criteria datasets as a Map |
+| Method              | Description                                               |
+| ------------------- | --------------------------------------------------------- |
+| `load(criteria)`    | Load dataset JSON (`faithfulness.json`, etc.)             |
+| `loadAll()`         | Load all criteria datasets as a Map                       |
 | `getStats(dataset)` | Summary stats (total, good/bad/borderline, average label) |
 
 ### DriftDetector
 
-| Constructor | Description |
-|-------------|-------------|
+| Constructor                                              | Description                                       |
+| -------------------------------------------------------- | ------------------------------------------------- |
 | `new DriftDetector(kappaThreshold?, accuracyThreshold?)` | Thresholds for drift detection (default 0.1 each) |
 
-| Method | Description |
-|--------|-------------|
+| Method                      | Description                               |
+| --------------------------- | ----------------------------------------- |
 | `detect(baseline, current)` | Compare two reports, return `DriftReport` |
 
 ### Key Types
 
 **CalibrationReport**
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `cohensKappa` | `number` | Inter-rater reliability coefficient |
-| `accuracy` | `number` | Overall accuracy |
-| `precision` | `number` | Positive class precision |
-| `recall` | `number` | Positive class recall |
-| `f1Score` | `number` | Harmonic mean of precision and recall |
-| `confusionMatrix` | `ConfusionMatrix` | 3-class confusion matrix |
+| Field             | Type              | Description                           |
+| ----------------- | ----------------- | ------------------------------------- |
+| `cohensKappa`     | `number`          | Inter-rater reliability coefficient   |
+| `accuracy`        | `number`          | Overall accuracy                      |
+| `precision`       | `number`          | Positive class precision              |
+| `recall`          | `number`          | Positive class recall                 |
+| `f1Score`         | `number`          | Harmonic mean of precision and recall |
+| `confusionMatrix` | `ConfusionMatrix` | 3-class confusion matrix              |
 
 **CalibrationDataset**
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `criteria` | `EvaluationCriteria` | Evaluation criteria this dataset targets |
-| `version` | `string` | Dataset version |
-| `examples` | `CalibrationExample[]` | Array of labeled examples |
+| Field      | Type                   | Description                              |
+| ---------- | ---------------------- | ---------------------------------------- |
+| `criteria` | `EvaluationCriteria`   | Evaluation criteria this dataset targets |
+| `version`  | `string`               | Dataset version                          |
+| `examples` | `CalibrationExample[]` | Array of labeled examples                |
 
 **DriftReport**
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `hasDrift` | `boolean` | Whether significant drift was detected |
-| `kappaDelta` | `number` | Change in Cohen's kappa |
-| `accuracyDelta` | `number` | Change in accuracy |
-| `recommendation` | `string` | Actionable recommendation |
+| Field            | Type      | Description                            |
+| ---------------- | --------- | -------------------------------------- |
+| `hasDrift`       | `boolean` | Whether significant drift was detected |
+| `kappaDelta`     | `number`  | Change in Cohen's kappa                |
+| `accuracyDelta`  | `number`  | Change in accuracy                     |
+| `recommendation` | `string`  | Actionable recommendation              |
 
 ## Related Packages
 

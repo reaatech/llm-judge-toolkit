@@ -15,23 +15,27 @@ Thank you for your interest in contributing to the LLM Judge Toolkit! This docum
 1. **Fork the repository** on GitHub (user: `reaatech`)
 
 2. **Clone your fork** locally:
+
    ```bash
    git clone https://github.com/reaatech/llm-judge-toolkit.git
    cd llm-judge-toolkit
    ```
 
 3. **Install dependencies**:
+
    ```bash
    pnpm install
    ```
 
 4. **Set up environment variables**:
+
    ```bash
    cp .env.example .env
    # Edit .env with your API keys
    ```
 
 5. **Run the development server**:
+
    ```bash
    pnpm dev
    ```
@@ -49,6 +53,7 @@ Thank you for your interest in contributing to the LLM Judge Toolkit! This docum
 ### Making Changes
 
 1. **Create a new branch**:
+
    ```bash
    git checkout -b feature/your-feature-name
    ```
@@ -60,12 +65,14 @@ Thank you for your interest in contributing to the LLM Judge Toolkit! This docum
    - Follow the existing code structure
 
 3. **Run tests** before committing:
+
    ```bash
    pnpm test
    pnpm test:coverage
    ```
 
 4. **Check code quality**:
+
    ```bash
    pnpm lint
    pnpm format:check
@@ -73,6 +80,7 @@ Thank you for your interest in contributing to the LLM Judge Toolkit! This docum
    ```
 
 5. **Commit your changes** using conventional commits:
+
    ```bash
    git commit -m "feat: add new calibration metric"
    ```
@@ -98,6 +106,7 @@ We follow the [Conventional Commits](https://www.conventionalcommits.org/) speci
 3. **Add a changelog entry** if your changes are user-facing
 
 4. **Push your branch** to your fork:
+
    ```bash
    git push origin feature/your-feature-name
    ```

@@ -42,7 +42,7 @@ const cheapFirst = new CheapFirstTiebreaker(2);
 const result = cheapFirst.execute([
   gpt4oMiniJudgment,
   gpt4oMiniJudgment2,
-  gpt4oJudgment,    // tiebreaker — only used if cheap judges disagree
+  gpt4oJudgment, // tiebreaker — only used if cheap judges disagree
 ]);
 
 console.log(result.tiebreakerUsed);
@@ -53,44 +53,44 @@ console.log(result.tiebreakerUsed);
 
 ### MajorityVoting
 
-| Property | Description |
-|----------|-------------|
-| `strategy` | `majority-voting` — confidence-weighted average with agreement computation |
-| `execute(judgments)` | Weight scores by confidence, return consensus |
+| Property             | Description                                                                |
+| -------------------- | -------------------------------------------------------------------------- |
+| `strategy`           | `majority-voting` — confidence-weighted average with agreement computation |
+| `execute(judgments)` | Weight scores by confidence, return consensus                              |
 
 ### CheapFirstTiebreaker
 
-| Property | Description |
-|----------|-------------|
-| `strategy` | `cheap-first-tiebreaker` |
-| `constructor(cheapCount)` | `cheapCount` fast/cheap judgments to compare first (default 2) |
-| `agreementThreshold` | 0.8 — escalate to remaining judges if cheap pair agreement is below this |
-| `execute(judgments)` | Compare cheap pair; escalate to remaining judges if agreement < threshold |
+| Property                  | Description                                                               |
+| ------------------------- | ------------------------------------------------------------------------- |
+| `strategy`                | `cheap-first-tiebreaker`                                                  |
+| `constructor(cheapCount)` | `cheapCount` fast/cheap judgments to compare first (default 2)            |
+| `agreementThreshold`      | 0.8 — escalate to remaining judges if cheap pair agreement is below this  |
+| `execute(judgments)`      | Compare cheap pair; escalate to remaining judges if agreement < threshold |
 
 ### WeightedVoting
 
-| Property | Description |
-|----------|-------------|
-| `strategy` | `weighted-voting` |
+| Property               | Description                                                |
+| ---------------------- | ---------------------------------------------------------- |
+| `strategy`             | `weighted-voting`                                          |
 | `constructor(weights)` | User-defined weights array (must match `judgments.length`) |
-| `execute(judgments)` | Weight scores by provided weights, return consensus |
+| `execute(judgments)`   | Weight scores by provided weights, return consensus        |
 
 ### ConsensusStrategy Interface
 
-| Member | Type | Description |
-|--------|------|-------------|
-| `name` | `string` | Strategy identifier |
+| Member               | Type                                         | Description                          |
+| -------------------- | -------------------------------------------- | ------------------------------------ |
+| `name`               | `string`                                     | Strategy identifier                  |
 | `execute(judgments)` | `(judgments: Judgment[]) => ConsensusResult` | Execute consensus on input judgments |
 
 ### ConsensusResult
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `finalScore` | `number` | Consensus score (0–1) |
-| `agreementScore` | `number` | Inter-judge agreement (0–1) |
-| `method` | `string` | Strategy name used |
-| `individualJudgments` | `Judgment[]` | Input judgments |
-| `tiebreakerUsed` | `boolean` | Whether escalation happened (CheapFirstTiebreaker) |
+| Field                 | Type         | Description                                        |
+| --------------------- | ------------ | -------------------------------------------------- |
+| `finalScore`          | `number`     | Consensus score (0–1)                              |
+| `agreementScore`      | `number`     | Inter-judge agreement (0–1)                        |
+| `method`              | `string`     | Strategy name used                                 |
+| `individualJudgments` | `Judgment[]` | Input judgments                                    |
+| `tiebreakerUsed`      | `boolean`    | Whether escalation happened (CheapFirstTiebreaker) |
 
 ## Related Packages
 

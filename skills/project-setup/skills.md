@@ -1,9 +1,11 @@
 # Project Setup Skill
 
 ## Description
+
 Initialize and configure TypeScript monorepos with pnpm workspaces, Turbo build orchestration, Biome formatting/linting, Vitest testing, and CI/CD infrastructure. This skill handles all the boilerplate setup needed for enterprise-grade TypeScript monorepos.
 
 ## Capabilities
+
 - Initialize pnpm workspaces with proper configuration
 - Configure TypeScript with strict mode
 - Set up build tools (tsup) per package
@@ -16,6 +18,7 @@ Initialize and configure TypeScript monorepos with pnpm workspaces, Turbo build 
 - Set up Changesets for versioning and changelogs
 
 ## Invocation
+
 ```yaml
 skill: project-setup
 action: initialize
@@ -28,6 +31,7 @@ parameters:
 ```
 
 ### Full Enterprise Setup
+
 ```yaml
 skill: project-setup
 action: initialize
@@ -48,6 +52,7 @@ parameters:
 ```
 
 ### Add Specific Tooling
+
 ```yaml
 skill: project-setup
 action: add-tooling
@@ -62,6 +67,7 @@ parameters:
 ## Generated Files
 
 ### Root package.json (monorepo)
+
 ```json
 {
   "name": "llm-judge-monorepo",
@@ -96,6 +102,7 @@ parameters:
 ```
 
 ### Per-package package.json (e.g. packages/types/package.json)
+
 ```json
 {
   "name": "@reaatech/llm-judge-types",
@@ -133,6 +140,7 @@ parameters:
 ```
 
 ### Root tsconfig.json (shared base for all packages)
+
 ```json
 {
   "compilerOptions": {
@@ -160,6 +168,7 @@ parameters:
 ```
 
 ### Per-package tsconfig.json (e.g. packages/types/tsconfig.json)
+
 ```json
 {
   "extends": "../../tsconfig.json",
@@ -173,6 +182,7 @@ parameters:
 ```
 
 ### Per-package tsup.config.ts
+
 ```typescript
 import { defineConfig } from 'tsup';
 
@@ -189,6 +199,7 @@ export default defineConfig({
 ```
 
 ### vitest.config.ts
+
 ```typescript
 import { defineConfig } from 'vitest/config';
 
@@ -214,6 +225,7 @@ export default defineConfig({
 ```
 
 ### .github/workflows/ci.yml
+
 ```yaml
 name: CI
 
@@ -229,44 +241,46 @@ jobs:
     strategy:
       matrix:
         node-version: [20.x, 22.x]
-    
+
     steps:
       - uses: actions/checkout@v4
-      
+
       - name: Setup pnpm
         uses: pnpm/action-setup@v2
         with:
           version: 9
-      
+
       - name: Use Node.js ${{ matrix.node-version }}
         uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node-version }}
-          cache: 'pnpm'
-      
+          cache: "pnpm"
+
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-      
+
       - name: Lint & Format
         run: pnpm lint
-      
+
       - name: Type check
         run: pnpm typecheck
-      
+
       - name: Test
         run: pnpm test
-      
+
       - name: Build
         run: pnpm build
 ```
 
 ### pnpm-workspace.yaml
+
 ```yaml
 packages:
   - "packages/*"
 ```
 
 ### turbo.json
+
 ```json
 {
   "$schema": "https://turbo.build/schema.json",
@@ -296,12 +310,14 @@ packages:
 ```
 
 ## Constraints
+
 - Requires Node.js 20+ for latest features
 - pnpm version 8+ required
 - Internet connection needed for package installation
 - GitHub account required for CI/CD setup
 
 ## Best Practices
+
 1. Always use strict TypeScript configuration
 2. Set coverage thresholds to at least 90%
 3. Use Changesets for changelog generation and versioning
@@ -310,6 +326,7 @@ packages:
 6. Build packages in dependency order with Turbo (`"^build"` dependsOn)
 
 ## Related Skills
+
 - `type-design` - For creating TypeScript types after project setup
 - `ci-cd-pipeline` - For advanced CI/CD configurations
 - `test-generation` - For generating test suites

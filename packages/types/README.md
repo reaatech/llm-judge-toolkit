@@ -48,64 +48,64 @@ function validateScore(score: unknown): number {
 
 ### Core Types
 
-| Export | Description |
-|--------|-------------|
-| `Judgment` | Full judgment result (id, score, reasoning, confidence, cost, metadata) |
-| `JudgmentMetadata` | Per-judgment metadata (provider, model, duration, retries) |
-| `ConsensusJudgment` | Consensus aggregate across multiple judges |
-| `ConsensusMethod` | Union of consensus methods (majority, mean, weighted, etc.) |
-| `CostBreakdown` | Token-level cost breakdown (input/output/total, currency) |
-| `Budget` | Budget configuration for cost tracking |
+| Export              | Description                                                             |
+| ------------------- | ----------------------------------------------------------------------- |
+| `Judgment`          | Full judgment result (id, score, reasoning, confidence, cost, metadata) |
+| `JudgmentMetadata`  | Per-judgment metadata (provider, model, duration, retries)              |
+| `ConsensusJudgment` | Consensus aggregate across multiple judges                              |
+| `ConsensusMethod`   | Union of consensus methods (majority, mean, weighted, etc.)             |
+| `CostBreakdown`     | Token-level cost breakdown (input/output/total, currency)               |
+| `Budget`            | Budget configuration for cost tracking                                  |
 
 ### Provider System
 
-| Export | Description |
-|--------|-------------|
-| `LLMProvider` | Interface for provider implementations |
-| `CompletionRequest` | LLM completion request shape |
-| `CompletionResponse` | LLM completion response shape |
-| `TokenUsage` | Token usage counts for a completion |
-| `ModelInfo` | Model metadata (name, version, capabilities) |
-| `HealthStatus` | Provider health check result |
+| Export               | Description                                  |
+| -------------------- | -------------------------------------------- |
+| `LLMProvider`        | Interface for provider implementations       |
+| `CompletionRequest`  | LLM completion request shape                 |
+| `CompletionResponse` | LLM completion response shape                |
+| `TokenUsage`         | Token usage counts for a completion          |
+| `ModelInfo`          | Model metadata (name, version, capabilities) |
+| `HealthStatus`       | Provider health check result                 |
 
 ### Configuration
 
-| Export | Description |
-|--------|-------------|
-| `ProviderConfig` | Provider configuration shape |
-| `EngineConfig` | Engine configuration (model, temperature, maxTokens, retries) |
-| `JudgeConfig` | Judge configuration shape |
-| `CacheConfig` | Cache configuration shape |
-| `CriteriaConfig` | Evaluation criteria configuration |
+| Export           | Description                                                   |
+| ---------------- | ------------------------------------------------------------- |
+| `ProviderConfig` | Provider configuration shape                                  |
+| `EngineConfig`   | Engine configuration (model, temperature, maxTokens, retries) |
+| `JudgeConfig`    | Judge configuration shape                                     |
+| `CacheConfig`    | Cache configuration shape                                     |
+| `CriteriaConfig` | Evaluation criteria configuration                             |
 
 ### Interfaces
 
-| Export | Description |
-|--------|-------------|
-| `ConsensusStrategy` | Interface for consensus aggregation strategies |
-| `CacheBackend` | Interface for cache backend implementations |
-| `EventBus` | Interface for typed event emission and subscription |
+| Export              | Description                                         |
+| ------------------- | --------------------------------------------------- |
+| `ConsensusStrategy` | Interface for consensus aggregation strategies      |
+| `CacheBackend`      | Interface for cache backend implementations         |
+| `EventBus`          | Interface for typed event emission and subscription |
 
 ### Infrastructure Types
 
-| Export | Description |
-|--------|-------------|
-| `ConfusionMatrix` | Binary classification confusion matrix |
-| `CalibrationReport` | Calibration metrics output |
-| `PositionBiasScore` | Per-position bias scoring result |
-| `PositionBiasReport` | Full position-bias analysis result |
-| `JudgmentEvent` | Discriminated union of judgment lifecycle events |
+| Export               | Description                                      |
+| -------------------- | ------------------------------------------------ |
+| `ConfusionMatrix`    | Binary classification confusion matrix           |
+| `CalibrationReport`  | Calibration metrics output                       |
+| `PositionBiasScore`  | Per-position bias scoring result                 |
+| `PositionBiasReport` | Full position-bias analysis result               |
+| `JudgmentEvent`      | Discriminated union of judgment lifecycle events |
 
 ### Error Classes
 
-| Export | Description |
-|--------|-------------|
-| `JudgeError` | Base error class for all judge-related errors |
-| `ProviderError` | Provider-specific errors (auth, rate limit, timeout, server) |
-| `ValidationError` | Zod validation failures |
-| `BudgetExceededError` | Budget threshold exceeded |
-| `TemplateError` | Prompt template build/failure errors |
-| `CacheError` | Cache read/write failures |
+| Export                | Description                                                  |
+| --------------------- | ------------------------------------------------------------ |
+| `JudgeError`          | Base error class for all judge-related errors                |
+| `ProviderError`       | Provider-specific errors (auth, rate limit, timeout, server) |
+| `ValidationError`     | Zod validation failures                                      |
+| `BudgetExceededError` | Budget threshold exceeded                                    |
+| `TemplateError`       | Prompt template build/failure errors                         |
+| `CacheError`          | Cache read/write failures                                    |
 
 ## Related Packages
 

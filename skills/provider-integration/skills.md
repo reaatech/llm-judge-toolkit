@@ -1,9 +1,11 @@
 # Provider Integration Skill
 
 ## Description
+
 Integrate LLM providers (OpenAI, Anthropic, local models) with unified abstraction layer. This skill implements provider-specific clients while maintaining a consistent interface across all providers. Uses `@reaatech/llm-judge-types` as a workspace dependency for shared types.
 
 ## Capabilities
+
 - Implement unified provider abstraction layer
 - Create provider-specific clients (OpenAI, Anthropic, local)
 - Handle authentication and API key management
@@ -14,6 +16,7 @@ Integrate LLM providers (OpenAI, Anthropic, local models) with unified abstracti
 - Support multiple model versions and capabilities
 
 ## Invocation
+
 ```yaml
 skill: provider-integration
 action: implement-provider
@@ -32,6 +35,7 @@ parameters:
 ## Examples
 
 ### Implement OpenAI Provider
+
 ```yaml
 skill: provider-integration
 action: implement-provider
@@ -51,6 +55,7 @@ parameters:
 ```
 
 ### Implement Anthropic Provider
+
 ```yaml
 skill: provider-integration
 action: implement-provider
@@ -70,6 +75,7 @@ parameters:
 ```
 
 ### Implement Local Provider (Ollama)
+
 ```yaml
 skill: provider-integration
 action: implement-provider
@@ -91,6 +97,7 @@ parameters:
 ## Generated Code Examples
 
 ### Base Provider Interface
+
 ```typescript
 // packages/providers/src/base.ts
 import { z } from 'zod';
@@ -170,18 +177,18 @@ export interface HealthStatus {
 export abstract class LLMProvider {
   abstract readonly name: string;
   abstract readonly models: ModelInfo[];
-  
+
   abstract generateCompletion(request: CompletionRequest): Promise<CompletionResponse>;
   abstract countTokens(text: string, model: string): number;
   abstract calculateCost(usage: TokenUsage, model: string): CostBreakdown;
-  
+
   async streamCompletion(request: CompletionRequest): AsyncIterable<StreamChunk> {
     throw new Error('Streaming not implemented for this provider');
   }
-  
+
   abstract getCapabilities(model: string): ModelCapabilities;
   abstract checkHealth(): Promise<HealthStatus>;
-  
+
   protected validateRequest(request: CompletionRequest): void {
     if (!request.model) {
       throw new Error('Model is required');
@@ -197,10 +204,20 @@ export abstract class LLMProvider {
 ```
 
 ### OpenAI Provider Implementation
+
 ```typescript
 // packages/providers/src/openai.ts
 import OpenAI from 'openai';
-import { LLMProvider, CompletionRequest, CompletionResponse, ModelInfo, ModelCapabilities, HealthStatus, Message, StreamChunk } from './base';
+import {
+  LLMProvider,
+  CompletionRequest,
+  CompletionResponse,
+  ModelInfo,
+  ModelCapabilities,
+  HealthStatus,
+  Message,
+  StreamChunk,
+} from './base';
 import { TokenCounter } from '../utils/tokens';
 
 export interface OpenAIConfig {
@@ -214,7 +231,7 @@ export interface OpenAIConfig {
 export class OpenAIProvider extends LLMProvider {
   readonly name = 'openai';
   private client: OpenAI;
-  
+
   readonly models: ModelInfo[] = [
     {
       id: 'gpt-4',
@@ -225,7 +242,7 @@ export class OpenAIProvider extends LLMProvider {
       inputCostPerMillion: 30,
       outputCostPerMillion: 60,
       supportsStreaming: true,
-      supportsFunctionCalling: true
+      supportsFunctionCalling: true,
     },
     {
       id: 'gpt-4-turbo',
@@ -236,7 +253,7 @@ export class OpenAIProvider extends LLMProvider {
       inputCostPerMillion: 10,
       outputCostPerMillion: 30,
       supportsStreaming: true,
-      supportsFunctionCalling: true
+      supportsFunctionCalling: true,
     },
     {
       id: 'gpt-3.5-turbo',
@@ -247,7 +264,7 @@ export class OpenAIProvider extends LLMProvider {
       inputCostPerMillion: 0.5,
       outputCostPerMillion: 1.5,
       supportsStreaming: true,
-      supportsFunctionCalling: true
+      supportsFunctionCalling: true,
     },
     {
       id: 'gpt-4-mini',
@@ -258,10 +275,10 @@ export class OpenAIProvider extends LLMProvider {
       inputCostPerMillion: 0.15,
       outputCostPerMillion: 0.6,
       supportsStreaming: true,
-      supportsFunctionCalling: true
-    }
+      supportsFunctionCalling: true,
+    },
   ];
-  
+
   constructor(config: OpenAIConfig = {}) {
     super();
     this.client = new OpenAI({
@@ -269,15 +286,15 @@ export class OpenAIProvider extends LLMProvider {
       baseURL: config.baseURL,
       organization: config.organization,
       timeout: config.timeout || 30000,
-      maxRetries: config.maxRetries || 3
+      maxRetries: config.maxRetries || 3,
     });
   }
-  
+
   async generateCompletion(request: CompletionRequest): Promise<CompletionResponse> {
     this.validateRequest(request);
-    
+
     const startTime = Date.now();
-    
+
     try {
       const response = await this.client.chat.completions.create({
         model: request.model,
@@ -289,73 +306,73 @@ export class OpenAIProvider extends LLMProvider {
         presence_penalty: request.presencePenalty,
         stop: request.stop,
         response_format: request.responseFormat,
-        stream: false
+        stream: false,
       });
-      
+
       const duration = Date.now() - startTime;
-      
+
       return {
         id: response.id,
         model: response.model,
-        choices: response.choices.map(choice => ({
+        choices: response.choices.map((choice) => ({
           index: choice.index,
           message: {
             role: choice.message.role as Message['role'],
-            content: choice.message.content || ''
+            content: choice.message.content || '',
           },
-          finishReason: choice.finish_reason
+          finishReason: choice.finish_reason,
         })),
         usage: {
           promptTokens: response.usage?.prompt_tokens || 0,
           completionTokens: response.usage?.completion_tokens || 0,
-          totalTokens: response.usage?.total_tokens || 0
+          totalTokens: response.usage?.total_tokens || 0,
         },
         duration,
-        rawResponse: response
+        rawResponse: response,
       };
     } catch (error) {
       throw this.handleError(error, startTime);
     }
   }
-  
+
   async *streamCompletion(request: CompletionRequest): AsyncIterable<StreamChunk> {
     this.validateRequest(request);
-    
+
     const stream = await this.client.chat.completions.create({
       model: request.model,
       messages: request.messages as OpenAI.ChatCompletionMessageParam[],
       temperature: request.temperature,
       max_tokens: request.maxTokens,
-      stream: true
+      stream: true,
     });
-    
+
     for await (const chunk of stream) {
       for (const choice of chunk.choices) {
         yield {
           delta: {
             role: choice.delta.role as Message['role'],
-            content: choice.delta.content || ''
+            content: choice.delta.content || '',
           },
           finishReason: choice.finish_reason,
-          index: choice.index
+          index: choice.index,
         };
       }
     }
   }
-  
+
   countTokens(text: string, model: string = 'gpt-4'): number {
     return TokenCounter.count(text, model);
   }
-  
+
   calculateCost(usage: { promptTokens: number; completionTokens: number }, model: string) {
-    const modelInfo = this.models.find(m => m.id === model);
+    const modelInfo = this.models.find((m) => m.id === model);
     if (!modelInfo) {
       throw new Error(`Unknown model: ${model}`);
     }
-    
+
     const inputCost = (usage.promptTokens / 1_000_000) * modelInfo.inputCostPerMillion;
     const outputCost = (usage.completionTokens / 1_000_000) * modelInfo.outputCostPerMillion;
-    
+
     return {
       inputTokens: usage.promptTokens,
       outputTokens: usage.completionTokens,
@@ -363,42 +380,42 @@ export class OpenAIProvider extends LLMProvider {
       inputCost,
       outputCost,
       totalCost: inputCost + outputCost,
-      currency: 'USD'
+      currency: 'USD',
     };
   }
-  
+
   getCapabilities(model: string): ModelCapabilities {
-    const modelInfo = this.models.find(m => m.id === model);
+    const modelInfo = this.models.find((m) => m.id === model);
     if (!modelInfo) {
       throw new Error(`Unknown model: ${model}`);
     }
-    
+
     return {
       supportsVision: ['gpt-4-turbo', 'gpt-4-vision'].includes(model),
       supportsFunctionCalling: modelInfo.supportsFunctionCalling,
       supportsStreaming: modelInfo.supportsStreaming,
       maxContextLength: modelInfo.contextWindow,
-      maxOutputTokens: modelInfo.maxOutputTokens
+      maxOutputTokens: modelInfo.maxOutputTokens,
     };
   }
-  
+
   async checkHealth(): Promise<HealthStatus> {
     const startTime = Date.now();
     try {
       await this.client.models.list();
       return {
         healthy: true,
-        latency: Date.now() - startTime
+        latency: Date.now() - startTime,
       };
     } catch (error) {
       return {
         healthy: false,
         latency: Date.now() - startTime,
-        error: error instanceof Error ? error.message : 'Unknown error'
+        error: error instanceof Error ? error.message : 'Unknown error',
       };
     }
   }
-  
+
   private handleError(error: unknown, startTime: number): never {
     if (error instanceof OpenAI.APIError) {
       throw new Error(`OpenAI API Error: ${error.status} - ${error.message}`);
@@ -415,10 +432,19 @@ export class OpenAIProvider extends LLMProvider {
 ```
 
 ### Anthropic Provider Implementation
+
 ```typescript
 // packages/providers/src/anthropic.ts
 import Anthropic from '@anthropic-ai/sdk';
-import { LLMProvider, CompletionRequest, CompletionResponse, ModelInfo, ModelCapabilities, HealthStatus, Message } from './base';
+import {
+  LLMProvider,
+  CompletionRequest,
+  CompletionResponse,
+  ModelInfo,
+  ModelCapabilities,
+  HealthStatus,
+  Message,
+} from './base';
 import { TokenCounter } from '../utils/tokens';
 
 export interface AnthropicConfig {
@@ -431,7 +457,7 @@ export interface AnthropicConfig {
 export class AnthropicProvider extends LLMProvider {
   readonly name = 'anthropic';
   private client: Anthropic;
-  
+
   readonly models: ModelInfo[] = [
     {
       id: 'claude-3-opus-20240229',
@@ -442,7 +468,7 @@ export class AnthropicProvider extends LLMProvider {
       inputCostPerMillion: 15,
       outputCostPerMillion: 75,
       supportsStreaming: true,
-      supportsFunctionCalling: true
+      supportsFunctionCalling: true,
     },
     {
       id: 'claude-3-sonnet-20240229',
@@ -453,7 +479,7 @@ export class AnthropicProvider extends LLMProvider {
       inputCostPerMillion: 3,
       outputCostPerMillion: 15,
       supportsStreaming: true,
-      supportsFunctionCalling: true
+      supportsFunctionCalling: true,
     },
     {
       id: 'claude-3-haiku-20240307',
@@ -464,83 +490,85 @@ export class AnthropicProvider extends LLMProvider {
       inputCostPerMillion: 0.25,
       outputCostPerMillion: 1.25,
       supportsStreaming: true,
-      supportsFunctionCalling: true
-    }
+      supportsFunctionCalling: true,
+    },
   ];
-  
+
   constructor(config: AnthropicConfig = {}) {
     super();
     this.client = new Anthropic({
       apiKey: config.apiKey || process.env.ANTHROPIC_API_KEY,
       baseURL: config.baseURL,
       timeout: config.timeout || 30000,
-      maxRetries: config.maxRetries || 3
+      maxRetries: config.maxRetries || 3,
     });
   }
-  
+
   async generateCompletion(request: CompletionRequest): Promise<CompletionResponse> {
     this.validateRequest(request);
-    
+
     const startTime = Date.now();
-    
+
     try {
       // Convert messages to Anthropic format
-      const systemMessage = request.messages.find(m => m.role === 'system');
-      const otherMessages = request.messages.filter(m => m.role !== 'system');
-      
+      const systemMessage = request.messages.find((m) => m.role === 'system');
+      const otherMessages = request.messages.filter((m) => m.role !== 'system');
+
       const response = await this.client.messages.create({
         model: request.model,
-        messages: otherMessages.map(m => ({
+        messages: otherMessages.map((m) => ({
           role: m.role === 'assistant' ? 'assistant' : 'user',
-          content: m.content
+          content: m.content,
         })),
         system: systemMessage?.content,
         max_tokens: request.maxTokens || 1024,
         temperature: request.temperature,
         top_p: request.topP,
-        stream: false
+        stream: false,
       });
-      
+
       const duration = Date.now() - startTime;
-      
+
       return {
         id: response.id,
         model: response.model,
-        choices: [{
-          index: 0,
-          message: {
-            role: 'assistant',
-            content: response.content[0].type === 'text' ? response.content[0].text : ''
+        choices: [
+          {
+            index: 0,
+            message: {
+              role: 'assistant',
+              content: response.content[0].type === 'text' ? response.content[0].text : '',
+            },
+            finishReason: response.stop_reason,
           },
-          finishReason: response.stop_reason
-        }],
+        ],
         usage: {
           promptTokens: response.usage.input_tokens,
           completionTokens: response.usage.output_tokens,
-          totalTokens: response.usage.input_tokens + response.usage.output_tokens
+          totalTokens: response.usage.input_tokens + response.usage.output_tokens,
         },
         duration,
-        rawResponse: response
+        rawResponse: response,
       };
     } catch (error) {
       throw this.handleError(error, startTime);
     }
   }
-  
+
   countTokens(text: string): number {
     // Anthropic uses a different tokenizer, approximate for now
     return Math.ceil(text.length / 4);
   }
-  
+
   calculateCost(usage: { promptTokens: number; completionTokens: number }, model: string) {
-    const modelInfo = this.models.find(m => m.id === model);
+    const modelInfo = this.models.find((m) => m.id === model);
     if (!modelInfo) {
       throw new Error(`Unknown model: ${model}`);
     }
-    
+
     const inputCost = (usage.promptTokens / 1_000_000) * modelInfo.inputCostPerMillion;
     const outputCost = (usage.completionTokens / 1_000_000) * modelInfo.outputCostPerMillion;
-    
+
     return {
       inputTokens: usage.promptTokens,
       outputTokens: usage.completionTokens,
@@ -548,25 +576,25 @@ export class AnthropicProvider extends LLMProvider {
       inputCost,
       outputCost,
       totalCost: inputCost + outputCost,
-      currency: 'USD'
+      currency: 'USD',
     };
   }
-  
+
   getCapabilities(model: string): ModelCapabilities {
-    const modelInfo = this.models.find(m => m.id === model);
+    const modelInfo = this.models.find((m) => m.id === model);
     if (!modelInfo) {
       throw new Error(`Unknown model: ${model}`);
     }
-    
+
     return {
       supportsVision: true, // All Claude 3 models support vision
       supportsFunctionCalling: modelInfo.supportsFunctionCalling,
       supportsStreaming: modelInfo.supportsStreaming,
       maxContextLength: modelInfo.contextWindow,
-      maxOutputTokens: modelInfo.maxOutputTokens
+      maxOutputTokens: modelInfo.maxOutputTokens,
     };
   }
-  
+
   async checkHealth(): Promise<HealthStatus> {
     const startTime = Date.now();
     try {
@@ -574,17 +602,17 @@ export class AnthropicProvider extends LLMProvider {
       await this.client.models.list();
       return {
         healthy: true,
-        latency: Date.now() - startTime
+        latency: Date.now() - startTime,
       };
     } catch (error) {
       return {
         healthy: false,
         latency: Date.now() - startTime,
-        error: error instanceof Error ? error.message : 'Unknown error'
+        error: error instanceof Error ? error.message : 'Unknown error',
       };
     }
   }
-  
+
   private handleError(error: unknown, startTime: number): never {
     if (error instanceof Anthropic.APIError) {
       throw new Error(`Anthropic API Error: ${error.status} - ${error.message}`);
@@ -601,6 +629,7 @@ export class AnthropicProvider extends LLMProvider {
 ```
 
 ## Constraints
+
 - Each provider must implement the base LLMProvider interface
 - API keys must be handled securely and never logged
 - Rate limiting must be respected with proper backoff
@@ -609,6 +638,7 @@ export class AnthropicProvider extends LLMProvider {
 - Error handling must be provider-specific but consistent
 
 ## Best Practices
+
 1. **Abstraction**: Keep provider-specific logic isolated in provider classes
 2. **Error Handling**: Provide clear, actionable error messages
 3. **Retry Logic**: Implement exponential backoff for transient failures
@@ -619,6 +649,7 @@ export class AnthropicProvider extends LLMProvider {
 8. **Testing**: Mock providers for unit testing
 
 ## Related Skills
+
 - `type-design` - For creating provider-specific types
 - `cost-optimization` - For implementing cost tracking
 - `cache-implementation` - For caching provider responses

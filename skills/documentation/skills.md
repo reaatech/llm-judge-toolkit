@@ -1,9 +1,11 @@
 # Documentation Skill
 
 ## Description
+
 Generate technical documentation and examples for the LLM Judge Toolkit. This skill creates comprehensive API documentation, user guides, and code examples.
 
 ## Capabilities
+
 - Generate API reference documentation with TypeDoc
 - Create user guides and tutorials
 - Write code examples and snippets
@@ -14,6 +16,7 @@ Generate technical documentation and examples for the LLM Judge Toolkit. This sk
 - Generate README files
 
 ## Invocation
+
 ```yaml
 skill: documentation
 action: generate-api-docs
@@ -27,6 +30,7 @@ parameters:
 ## Examples
 
 ### Generate Complete Documentation
+
 ```yaml
 skill: documentation
 action: generate-docs
@@ -41,6 +45,7 @@ parameters:
 ```
 
 ### Create Quickstart Guide
+
 ```yaml
 skill: documentation
 action: create-quickstart
@@ -58,6 +63,7 @@ parameters:
 ## Generated Code Examples
 
 ### TypeDoc Configuration
+
 ```typescript
 // typedoc.json
 {
@@ -83,7 +89,8 @@ parameters:
 ```
 
 ### README Template
-```markdown
+
+````markdown
 # LLM Judge Toolkit
 
 > Calibrated LLM-as-judge library for reliable, bias-aware, and cost-efficient automated evaluation.
@@ -95,6 +102,7 @@ npm install @reaatech/llm-judge-engine @reaatech/llm-judge-providers
 # or
 pnpm add @reaatech/llm-judge-engine @reaatech/llm-judge-providers
 ```
+````
 
 ## Quick Start
 
@@ -103,22 +111,22 @@ import { JudgmentEngine, EvaluationCriteria } from '@reaatech/llm-judge-engine';
 import { OpenAIProvider } from '@reaatech/llm-judge-providers';
 
 // Initialize provider
-const provider = new OpenAIProvider({ 
-  apiKey: process.env.OPENAI_API_KEY 
+const provider = new OpenAIProvider({
+  apiKey: process.env.OPENAI_API_KEY,
 });
 
 // Create judge
 const judge = new JudgmentEngine({
   provider,
   criteria: EvaluationCriteria.FAITHFULNESS,
-  cache: true
+  cache: true,
 });
 
 // Evaluate
 const result = await judge.evaluate({
-  query: "What is the capital of France?",
-  response: "The capital of France is Paris.",
-  context: "Paris is the capital and largest city of France."
+  query: 'What is the capital of France?',
+  response: 'The capital of France is Paris.',
+  context: 'Paris is the capital and largest city of France.',
 });
 
 console.log(`Score: ${result.score}`);
@@ -146,6 +154,7 @@ Please read our [Contributing Guide](./CONTRIBUTING.md) before submitting a Pull
 ## License
 
 MIT © [reaatech](https://github.com/reaatech)
+
 ```
 
 ## Constraints
@@ -169,3 +178,4 @@ MIT © [reaatech](https://github.com/reaatech)
 - `project-setup` - For documentation tooling setup
 - `type-design` - For documenting types
 - `ci-cd-pipeline` - For automated doc generation
+```

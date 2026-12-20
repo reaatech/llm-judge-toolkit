@@ -5,7 +5,6 @@
 ### Patch Changes
 
 - [`7ec31c9`](https://github.com/reaatech/llm-judge-toolkit/commit/7ec31c9115cf3d42e8a024cac2572b5dd51762e5) Thanks [@reaatech](https://github.com/reaatech)! - - **@reaatech/llm-judge-bias** (patch): Includes the security-audit fix from PR [#38](https://github.com/reaatech/llm-judge-toolkit/issues/38) (closes [#37](https://github.com/reaatech/llm-judge-toolkit/issues/37)) plus dev-tooling updates (Biome 2.4, TypeScript 6.0, Vitest coverage 4.1) and the import-order formatting changes they drove.
-
   - **@reaatech/llm-judge-cache** (patch): Includes the security-audit fix from PR [#38](https://github.com/reaatech/llm-judge-toolkit/issues/38) (closes [#37](https://github.com/reaatech/llm-judge-toolkit/issues/37)) and dev-tooling rollups (TypeScript 6.0, Biome 2.4, @types/node 25.9, Vitest coverage 4.1).
   - **@reaatech/llm-judge-calibration** (patch): Includes the security-audit fix from PR [#38](https://github.com/reaatech/llm-judge-toolkit/issues/38) (closes [#37](https://github.com/reaatech/llm-judge-toolkit/issues/37)), a runtime zod 3.25 → 4.4 upgrade, and dev-tooling rollups (TypeScript 6.0, Biome 2.4, @types/node 25.9).
   - **@reaatech/llm-judge-cli** (patch): Includes the security-audit fix from PR [#38](https://github.com/reaatech/llm-judge-toolkit/issues/38) (closes [#37](https://github.com/reaatech/llm-judge-toolkit/issues/37)) and dev-tooling rollups (TypeScript 6.0, Biome 2.4, @types/node 25.9, Vitest coverage 4.1).

@@ -2,7 +2,6 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "ignoreDeprecations": "6.0",
-    "baseUrl": ".",
     "paths": {
       "@reaatech/llm-judge-types": ["./packages/types/src/index.ts"],
       "@reaatech/llm-judge-providers": ["./packages/providers/src/index.ts"],

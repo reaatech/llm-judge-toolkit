@@ -37,15 +37,19 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@reaatech/llm-judge-types": "workspace:*",
     "@reaatech/llm-judge-engine": "workspace:*",
     "@reaatech/llm-judge-templates": "workspace:*",
-    "pino": "^10.3.1"
+    "@reaatech/llm-judge-types": "workspace:*",
+    "pino": "^10.4.0"
   },
   "devDependencies": {
-    "@types/node": "^25.9.2",
-    "tsup": "^8.4.0",
-    "typescript": "^6.0.3",
-    "vitest": "^4.1.0"
+    "@types/node": "^26.6.12",
+    "tsup": "^9.0.0",
+    "typescript": "npm:@typescript/typescript6@6.0.2",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22.18.0",
+    "pnpm": ">=12.30.1"
   }
 }

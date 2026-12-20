@@ -86,10 +86,10 @@ pnpm lint
 Evaluate text faithfulness with the judgment engine:
 
 ```typescript
-import { JudgmentEngine } from "@reaatech/llm-judge-engine";
-import { OpenAIProvider } from "@reaatech/llm-judge-providers";
-import { FaithfulnessTemplate } from "@reaatech/llm-judge-templates";
-import { CacheManager, InMemoryCache } from "@reaatech/llm-judge-cache";
+import { JudgmentEngine } from '@reaatech/llm-judge-engine';
+import { OpenAIProvider } from '@reaatech/llm-judge-providers';
+import { FaithfulnessTemplate } from '@reaatech/llm-judge-templates';
+import { CacheManager, InMemoryCache } from '@reaatech/llm-judge-cache';
 
 const provider = new OpenAIProvider({ apiKey: process.env.OPENAI_API_KEY });
 const template = new FaithfulnessTemplate();
@@ -99,17 +99,17 @@ const engine = new JudgmentEngine({
   provider,
   template,
   cache,
-  config: { model: "gpt-4o-mini" },
+  config: { model: 'gpt-4o-mini' },
 });
 
 const judgment = await engine.judge({
-  query: "What are black holes?",
+  query: 'What are black holes?',
   response:
-    "A black hole is a region of spacetime where gravity is so strong " +
-    "that nothing, not even light, can escape.",
+    'A black hole is a region of spacetime where gravity is so strong ' +
+    'that nothing, not even light, can escape.',
   context:
-    "Black holes are regions of spacetime exhibiting gravitational " +
-    "acceleration so strong that nothing can escape from it.",
+    'Black holes are regions of spacetime exhibiting gravitational ' +
+    'acceleration so strong that nothing can escape from it.',
 });
 
 console.log(`Score: ${judgment.score}, Confidence: ${judgment.confidence}`);
@@ -119,12 +119,12 @@ console.log(judgment.reasoning);
 Detect position bias across multiple candidate responses:
 
 ```typescript
-import { PositionBiasDetector } from "@reaatech/llm-judge-bias";
+import { PositionBiasDetector } from '@reaatech/llm-judge-bias';
 
 const detector = new PositionBiasDetector(0.1);
 const report = await detector.detect(engine, [
-  { id: "a", content: "Short answer." },
-  { id: "b", content: "A much longer and more elaborate answer." },
+  { id: 'a', content: 'Short answer.' },
+  { id: 'b', content: 'A much longer and more elaborate answer.' },
 ]);
 
 if (report.hasBias) {
@@ -147,18 +147,18 @@ See the [`examples/`](./examples/) directory for complete working samples.
 
 ## Packages
 
-| Package | Description |
-| ------- | ----------- |
-| [`@reaatech/llm-judge-types`](./packages/types) | Core types, Zod schemas, and error classes |
-| [`@reaatech/llm-judge-providers`](./packages/providers) | OpenAI, Anthropic, and local provider implementations |
-| [`@reaatech/llm-judge-templates`](./packages/templates) | Prompt templates for evaluation criteria |
-| [`@reaatech/llm-judge-engine`](./packages/engine) | Judgment engine with retry, caching, event bus, and rate limiting |
-| [`@reaatech/llm-judge-consensus`](./packages/consensus) | Multi-judge consensus strategies |
-| [`@reaatech/llm-judge-calibration`](./packages/calibration) | Calibration metrics, runner, datasets, and drift detection |
-| [`@reaatech/llm-judge-bias`](./packages/bias) | Position, length, and style bias detection |
-| [`@reaatech/llm-judge-cache`](./packages/cache) | Multi-backend caching (in-memory, file, Redis) |
-| [`@reaatech/llm-judge-infra`](./packages/infra) | Cost tracking, monitoring, and batch processing |
-| [`@reaatech/llm-judge-cli`](./packages/cli) | CLI tool with evaluate and calibrate commands |
+| Package                                                     | Description                                                       |
+| ----------------------------------------------------------- | ----------------------------------------------------------------- |
+| [`@reaatech/llm-judge-types`](./packages/types)             | Core types, Zod schemas, and error classes                        |
+| [`@reaatech/llm-judge-providers`](./packages/providers)     | OpenAI, Anthropic, and local provider implementations             |
+| [`@reaatech/llm-judge-templates`](./packages/templates)     | Prompt templates for evaluation criteria                          |
+| [`@reaatech/llm-judge-engine`](./packages/engine)           | Judgment engine with retry, caching, event bus, and rate limiting |
+| [`@reaatech/llm-judge-consensus`](./packages/consensus)     | Multi-judge consensus strategies                                  |
+| [`@reaatech/llm-judge-calibration`](./packages/calibration) | Calibration metrics, runner, datasets, and drift detection        |
+| [`@reaatech/llm-judge-bias`](./packages/bias)               | Position, length, and style bias detection                        |
+| [`@reaatech/llm-judge-cache`](./packages/cache)             | Multi-backend caching (in-memory, file, Redis)                    |
+| [`@reaatech/llm-judge-infra`](./packages/infra)             | Cost tracking, monitoring, and batch processing                   |
+| [`@reaatech/llm-judge-cli`](./packages/cli)                 | CLI tool with evaluate and calibrate commands                     |
 
 ## Documentation
 
