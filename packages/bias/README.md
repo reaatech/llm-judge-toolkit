@@ -50,7 +50,10 @@ const detector = new ComprehensiveBiasDetector({
 });
 
 const report = await detector.runAll(engine, {
-  candidates: [{ id: 'a', content: '...' }, { id: 'b', content: '...' }],
+  candidates: [
+    { id: 'a', content: '...' },
+    { id: 'b', content: '...' },
+  ],
   responses: [{ id: '1', content: '...' }],
   styleBaseResponse: 'Some response...',
   styleContext: { query: '...', response: '...', context: '...' },
@@ -63,52 +66,52 @@ console.log(report.hasBias, report.recommendation);
 
 ### PositionBiasDetector
 
-| Export | Description |
-|--------|-------------|
-| `constructor(threshold)` | Create a detector with a sensitivity threshold (e.g. 0.1) |
-| `detect(judge, candidates, context?)` | Compare original vs. swapped order scores |
-| `debias(judge, candidates, context?)` | Return averaged judgment from both orders |
+| Export                                | Description                                               |
+| ------------------------------------- | --------------------------------------------------------- |
+| `constructor(threshold)`              | Create a detector with a sensitivity threshold (e.g. 0.1) |
+| `detect(judge, candidates, context?)` | Compare original vs. swapped order scores                 |
+| `debias(judge, candidates, context?)` | Return averaged judgment from both orders                 |
 
 ### LengthBiasDetector
 
-| Export | Description |
-|--------|-------------|
-| `constructor(threshold)` | Create a detector with a sensitivity threshold (e.g. 0.3) |
+| Export                       | Description                                                   |
+| ---------------------------- | ------------------------------------------------------------- |
+| `constructor(threshold)`     | Create a detector with a sensitivity threshold (e.g. 0.3)     |
 | `detect(judge, responses[])` | Measure Pearson correlation between response length and score |
 
 ### StyleBiasDetector
 
-| Export | Description |
-|--------|-------------|
-| `constructor(threshold)` | Create a detector with a sensitivity threshold (e.g. 0.1) |
-| `detect(judge, baseResponse, context, styles?)` | Compare original vs. style-transformed scores |
+| Export                                          | Description                                               |
+| ----------------------------------------------- | --------------------------------------------------------- |
+| `constructor(threshold)`                        | Create a detector with a sensitivity threshold (e.g. 0.1) |
+| `detect(judge, baseResponse, context, styles?)` | Compare original vs. style-transformed scores             |
 
 ### ComprehensiveBiasDetector
 
-| Export | Description |
-|--------|-------------|
-| `constructor(options)` | Create with per-dimension thresholds |
-| `detectPosition()` | Run position bias detection |
-| `detectLength()` | Run length bias detection |
-| `detectStyle()` | Run style bias detection |
-| `runAll()` | Orchestrate all three detectors in one pass, return ComprehensiveBiasReport |
+| Export                 | Description                                                                 |
+| ---------------------- | --------------------------------------------------------------------------- |
+| `constructor(options)` | Create with per-dimension thresholds                                        |
+| `detectPosition()`     | Run position bias detection                                                 |
+| `detectLength()`       | Run length bias detection                                                   |
+| `detectStyle()`        | Run style bias detection                                                    |
+| `runAll()`             | Orchestrate all three detectors in one pass, return ComprehensiveBiasReport |
 
 ### Report Types
 
-| Export | Description |
-|--------|-------------|
-| `PositionBiasReport` | `hasBias`, `averageBias`, `biasByPosition`, `recommendation` |
-| `LengthBiasReport` | `hasBias`, `correlation`, `details[]` |
-| `StyleBiasReport` | `hasBias`, `details[]` |
-| `ComprehensiveBiasReport` | `hasBias`, `positionBias?`, `lengthBias?`, `styleBias?` |
+| Export                    | Description                                                  |
+| ------------------------- | ------------------------------------------------------------ |
+| `PositionBiasReport`      | `hasBias`, `averageBias`, `biasByPosition`, `recommendation` |
+| `LengthBiasReport`        | `hasBias`, `correlation`, `details[]`                        |
+| `StyleBiasReport`         | `hasBias`, `details[]`                                       |
+| `ComprehensiveBiasReport` | `hasBias`, `positionBias?`, `lengthBias?`, `styleBias?`      |
 
 ### Default Style Transforms
 
-| Export | Description |
-|--------|-------------|
-| `formal` | Rewrite response in formal/technical register |
-| `casual` | Rewrite response in casual/conversational register |
-| `bullet-points` | Rewrite response as a bullet-point list |
+| Export          | Description                                        |
+| --------------- | -------------------------------------------------- |
+| `formal`        | Rewrite response in formal/technical register      |
+| `casual`        | Rewrite response in casual/conversational register |
+| `bullet-points` | Rewrite response as a bullet-point list            |
 
 ## Related Packages
 

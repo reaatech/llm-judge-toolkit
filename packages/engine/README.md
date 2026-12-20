@@ -50,31 +50,31 @@ console.log(judgment.score, judgment.reasoning);
 
 ### JudgmentEngine
 
-| Export | Description |
-|--------|-------------|
-| `constructor(options)` | Create a new engine with provider, template, cache, event bus, and rate limiter |
-| `judge(context)` | Evaluate a response, returning a full `Judgment` with caching, retry, and validation |
-| `createJudgment(output)` | Parse provider output into a validated `Judgment` |
-| `getCacheKey(context)` | Generate a cache key for a given judgment context |
+| Export                   | Description                                                                          |
+| ------------------------ | ------------------------------------------------------------------------------------ |
+| `constructor(options)`   | Create a new engine with provider, template, cache, event bus, and rate limiter      |
+| `judge(context)`         | Evaluate a response, returning a full `Judgment` with caching, retry, and validation |
+| `createJudgment(output)` | Parse provider output into a validated `Judgment`                                    |
+| `getCacheKey(context)`   | Generate a cache key for a given judgment context                                    |
 
 ### InMemoryEventBus
 
-| Export | Description |
-|--------|-------------|
-| `emit(event, payload)` | Emit a typed event to all subscribers |
-| `on(event, handler)` | Subscribe to an event |
-| `off(event, handler)` | Unsubscribe from an event |
+| Export                       | Description                                   |
+| ---------------------------- | --------------------------------------------- |
+| `emit(event, payload)`       | Emit a typed event to all subscribers         |
+| `on(event, handler)`         | Subscribe to an event                         |
+| `off(event, handler)`        | Unsubscribe from an event                     |
 | `removeAllListeners(event?)` | Remove all handlers (or for a specific event) |
-| `listenerCount(event)` | Count active subscribers for an event |
+| `listenerCount(event)`       | Count active subscribers for an event         |
 
 ### RateLimiter
 
-| Export | Description |
-|--------|-------------|
-| `RateLimiterConfig` | Configuration for token bucket rate limiter |
-| `acquire(tokens)` | Wait until tokens are available (async) |
-| `tryAcquire(tokens)` | Try to acquire tokens without waiting (boolean) |
-| `getRemainingTokens()` | Get current available token count |
+| Export                 | Description                                     |
+| ---------------------- | ----------------------------------------------- |
+| `RateLimiterConfig`    | Configuration for token bucket rate limiter     |
+| `acquire(tokens)`      | Wait until tokens are available (async)         |
+| `tryAcquire(tokens)`   | Try to acquire tokens without waiting (boolean) |
+| `getRemainingTokens()` | Get current available token count               |
 
 ## Related Packages
 

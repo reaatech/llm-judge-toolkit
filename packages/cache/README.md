@@ -52,57 +52,57 @@ console.log(cached?.score);
 
 ### CacheManager
 
-| Export | Description |
-|--------|-------------|
-| `constructor(backend?, config?)` | Create with optional backend and config |
-| `get(key)` | Retrieve a cached judgment (null if expired or missing) |
-| `set(key, judgment)` | Store a judgment with TTL |
-| `delete(key)` | Remove a specific entry |
-| `clear()` | Remove all entries |
-| `buildCacheKey(params)` | Build deterministic SHA-256 key from provider, model, template, version, and context |
+| Export                           | Description                                                                          |
+| -------------------------------- | ------------------------------------------------------------------------------------ |
+| `constructor(backend?, config?)` | Create with optional backend and config                                              |
+| `get(key)`                       | Retrieve a cached judgment (null if expired or missing)                              |
+| `set(key, judgment)`             | Store a judgment with TTL                                                            |
+| `delete(key)`                    | Remove a specific entry                                                              |
+| `clear()`                        | Remove all entries                                                                   |
+| `buildCacheKey(params)`          | Build deterministic SHA-256 key from provider, model, template, version, and context |
 
 ### InMemoryCache
 
-| Export | Description |
-|--------|-------------|
+| Export                  | Description                               |
+| ----------------------- | ----------------------------------------- |
 | `constructor(maxSize?)` | Max entries (default 10000), LRU eviction |
-| `get` | Retrieve CacheItem or null |
-| `set` | Store CacheItem |
-| `delete` | Remove entry |
-| `touch` | Update access count and timestamp |
-| `clear` | Remove all entries |
+| `get`                   | Retrieve CacheItem or null                |
+| `set`                   | Store CacheItem                           |
+| `delete`                | Remove entry                              |
+| `touch`                 | Update access count and timestamp         |
+| `clear`                 | Remove all entries                        |
 
 ### FileCache
 
-| Export | Description |
-|--------|-------------|
-| `constructor(dir?)` | Directory path (default `.cache/llm-judge`) |
-| `get` | Retrieve CacheItem or null |
-| `set` | Store CacheItem (atomic write via temp file + rename) |
-| `delete` | Remove entry |
-| `touch` | Update access count and timestamp |
-| `clear` | Remove all entries |
+| Export              | Description                                           |
+| ------------------- | ----------------------------------------------------- |
+| `constructor(dir?)` | Directory path (default `.cache/llm-judge`)           |
+| `get`               | Retrieve CacheItem or null                            |
+| `set`               | Store CacheItem (atomic write via temp file + rename) |
+| `delete`            | Remove entry                                          |
+| `touch`             | Update access count and timestamp                     |
+| `clear`             | Remove all entries                                    |
 
 ### RedisCache
 
-| Export | Description |
-|--------|-------------|
+| Export                                     | Description                                   |
+| ------------------------------------------ | --------------------------------------------- |
 | `constructor(redis, ttlSeconds?, prefix?)` | Requires a RedisLike interface (e.g. ioredis) |
-| `get` | Retrieve CacheItem or null |
-| `set` | Store CacheItem with configurable TTL |
-| `delete` | Remove entry |
-| `touch` | Update access count and timestamp |
-| `clear` | Remove all entries |
+| `get`                                      | Retrieve CacheItem or null                    |
+| `set`                                      | Store CacheItem with configurable TTL         |
+| `delete`                                   | Remove entry                                  |
+| `touch`                                    | Update access count and timestamp             |
+| `clear`                                    | Remove all entries                            |
 
 ### CacheBackend Interface
 
-| Export | Description |
-|--------|-------------|
-| `get()` | Retrieve a CacheItem by key |
-| `set()` | Store a CacheItem by key |
-| `delete()` | Remove an entry by key |
-| `touch()` | Update access metadata by key |
-| `clear()` | Remove all entries |
+| Export     | Description                   |
+| ---------- | ----------------------------- |
+| `get()`    | Retrieve a CacheItem by key   |
+| `set()`    | Store a CacheItem by key      |
+| `delete()` | Remove an entry by key        |
+| `touch()`  | Update access metadata by key |
+| `clear()`  | Remove all entries            |
 
 ## Related Packages
 

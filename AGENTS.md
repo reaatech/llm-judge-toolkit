@@ -6,37 +6,37 @@ This project is a **pnpm monorepo** containing 10 packages under the `@reaatech/
 
 ## Available Agent Skills
 
-| Skill | Description | Target Package | Location |
-|-------|-------------|---------------|----------|
-| `type-design` | Design Zod schemas and TypeScript interfaces | [`@reaatech/llm-judge-types`](packages/types) | [`skills/type-design/skills.md`](skills/type-design/skills.md) |
-| `provider-integration` | Implement LLM provider wrappers (OpenAI, Anthropic, local) | [`@reaatech/llm-judge-providers`](packages/providers) | [`skills/provider-integration/skills.md`](skills/provider-integration/skills.md) |
-| `prompt-engineering` | Create and optimize evaluation prompt templates | [`@reaatech/llm-judge-templates`](packages/templates) | [`skills/prompt-engineering/skills.md`](skills/prompt-engineering/skills.md) |
-| `test-generation` | Generate comprehensive test suites with Vitest | (cross-cutting) | [`skills/test-generation/skills.md`](skills/test-generation/skills.md) |
-| `calibration-analysis` | Statistical calibration analysis (Cohen's kappa, ECE, etc.) | [`@reaatech/llm-judge-calibration`](packages/calibration) | [`skills/calibration-analysis/skills.md`](skills/calibration-analysis/skills.md) |
-| `bias-detection` | Detect and mitigate position, verbosity, and order biases | [`@reaatech/llm-judge-bias`](packages/bias) | [`skills/bias-detection/skills.md`](skills/bias-detection/skills.md) |
-| `cost-optimization` | Track and optimize LLM API costs | [`@reaatech/llm-judge-infra`](packages/infra) | [`skills/cost-optimization/skills.md`](skills/cost-optimization/skills.md) |
-| `cache-implementation` | Multi-backend caching strategies (memory, filesystem, Redis) | [`@reaatech/llm-judge-cache`](packages/cache) | [`skills/cache-implementation/skills.md`](skills/cache-implementation/skills.md) |
-| `ci-cd-pipeline` | GitHub Actions CI/CD with changesets and turbo | (cross-cutting) | [`skills/ci-cd-pipeline/skills.md`](skills/ci-cd-pipeline/skills.md) |
-| `documentation` | Technical docs, READMEs, API docs, and examples | (cross-cutting) | [`skills/documentation/skills.md`](skills/documentation/skills.md) |
-| `security-review` | Security review and safeguards (API keys, prompt injection) | (cross-cutting) | [`skills/security-review/skills.md`](skills/security-review/skills.md) |
-| `project-setup` | Initialize monorepo packages and workspace configuration | (cross-cutting) | [`skills/project-setup/skills.md`](skills/project-setup/skills.md) |
+| Skill                  | Description                                                  | Target Package                                            | Location                                                                         |
+| ---------------------- | ------------------------------------------------------------ | --------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `type-design`          | Design Zod schemas and TypeScript interfaces                 | [`@reaatech/llm-judge-types`](packages/types)             | [`skills/type-design/skills.md`](skills/type-design/skills.md)                   |
+| `provider-integration` | Implement LLM provider wrappers (OpenAI, Anthropic, local)   | [`@reaatech/llm-judge-providers`](packages/providers)     | [`skills/provider-integration/skills.md`](skills/provider-integration/skills.md) |
+| `prompt-engineering`   | Create and optimize evaluation prompt templates              | [`@reaatech/llm-judge-templates`](packages/templates)     | [`skills/prompt-engineering/skills.md`](skills/prompt-engineering/skills.md)     |
+| `test-generation`      | Generate comprehensive test suites with Vitest               | (cross-cutting)                                           | [`skills/test-generation/skills.md`](skills/test-generation/skills.md)           |
+| `calibration-analysis` | Statistical calibration analysis (Cohen's kappa, ECE, etc.)  | [`@reaatech/llm-judge-calibration`](packages/calibration) | [`skills/calibration-analysis/skills.md`](skills/calibration-analysis/skills.md) |
+| `bias-detection`       | Detect and mitigate position, verbosity, and order biases    | [`@reaatech/llm-judge-bias`](packages/bias)               | [`skills/bias-detection/skills.md`](skills/bias-detection/skills.md)             |
+| `cost-optimization`    | Track and optimize LLM API costs                             | [`@reaatech/llm-judge-infra`](packages/infra)             | [`skills/cost-optimization/skills.md`](skills/cost-optimization/skills.md)       |
+| `cache-implementation` | Multi-backend caching strategies (memory, filesystem, Redis) | [`@reaatech/llm-judge-cache`](packages/cache)             | [`skills/cache-implementation/skills.md`](skills/cache-implementation/skills.md) |
+| `ci-cd-pipeline`       | GitHub Actions CI/CD with changesets and turbo               | (cross-cutting)                                           | [`skills/ci-cd-pipeline/skills.md`](skills/ci-cd-pipeline/skills.md)             |
+| `documentation`        | Technical docs, READMEs, API docs, and examples              | (cross-cutting)                                           | [`skills/documentation/skills.md`](skills/documentation/skills.md)               |
+| `security-review`      | Security review and safeguards (API keys, prompt injection)  | (cross-cutting)                                           | [`skills/security-review/skills.md`](skills/security-review/skills.md)           |
+| `project-setup`        | Initialize monorepo packages and workspace configuration     | (cross-cutting)                                           | [`skills/project-setup/skills.md`](skills/project-setup/skills.md)               |
 
 ## Package Dependency Order
 
 Build and work on packages in this order to respect internal dependency chains:
 
-| Order | Package | Depends On (internal) | Key Skill |
-|-------|---------|----------------------|-----------|
-| 1 | [`@reaatech/llm-judge-types`](packages/types) | (none) | `type-design` |
-| 2 | [`@reaatech/llm-judge-templates`](packages/templates) | types | `prompt-engineering` |
-| 3 | [`@reaatech/llm-judge-providers`](packages/providers) | types | `provider-integration` |
-| 4 | [`@reaatech/llm-judge-consensus`](packages/consensus) | types | `type-design` |
-| 5 | [`@reaatech/llm-judge-cache`](packages/cache) | types, templates | `cache-implementation` |
-| 6 | [`@reaatech/llm-judge-engine`](packages/engine) | types, templates, cache | `prompt-engineering` |
-| 7 | [`@reaatech/llm-judge-infra`](packages/infra) | types, engine, templates | `cost-optimization` |
-| 8 | [`@reaatech/llm-judge-bias`](packages/bias) | types, engine, templates | `bias-detection` |
-| 9 | [`@reaatech/llm-judge-calibration`](packages/calibration) | types, engine, infra | `calibration-analysis` |
-| 10 | [`@reaatech/llm-judge-cli`](packages/cli) | providers, engine, calibration, cache, infra | `project-setup` |
+| Order | Package                                                   | Depends On (internal)                        | Key Skill              |
+| ----- | --------------------------------------------------------- | -------------------------------------------- | ---------------------- |
+| 1     | [`@reaatech/llm-judge-types`](packages/types)             | (none)                                       | `type-design`          |
+| 2     | [`@reaatech/llm-judge-templates`](packages/templates)     | types                                        | `prompt-engineering`   |
+| 3     | [`@reaatech/llm-judge-providers`](packages/providers)     | types                                        | `provider-integration` |
+| 4     | [`@reaatech/llm-judge-consensus`](packages/consensus)     | types                                        | `type-design`          |
+| 5     | [`@reaatech/llm-judge-cache`](packages/cache)             | types, templates                             | `cache-implementation` |
+| 6     | [`@reaatech/llm-judge-engine`](packages/engine)           | types, templates, cache                      | `prompt-engineering`   |
+| 7     | [`@reaatech/llm-judge-infra`](packages/infra)             | types, engine, templates                     | `cost-optimization`    |
+| 8     | [`@reaatech/llm-judge-bias`](packages/bias)               | types, engine, templates                     | `bias-detection`       |
+| 9     | [`@reaatech/llm-judge-calibration`](packages/calibration) | types, engine, infra                         | `calibration-analysis` |
+| 10    | [`@reaatech/llm-judge-cli`](packages/cli)                 | providers, engine, calibration, cache, infra | `project-setup`        |
 
 Run `pnpm build` (or `turbo run build`) to build all packages in correct dependency order.
 
@@ -175,43 +175,49 @@ To add a new agent skill in this monorepo:
 # <Skill Name>
 
 ## Description
+
 <Brief description of what this skill does>
 
 ## Target Package
+
 `@reaatech/llm-judge-<name>` (or cross-cutting)
 
 ## Capabilities
+
 - Capability 1
 - Capability 2
 - Capability 3
 
 ## Invocation
+
 \`\`\`yaml
 skill: <skill-name>
 action: <action>
 targetPackage: "@reaatech/llm-judge-<name>"
 parameters:
-  key: value
+key: value
 \`\`\`
 
 ## Examples
+
 <Examples of skill usage>
 
 ## Constraints
+
 - Constraint 1
 - Constraint 2
 ```
 
 ## Monorepo Tooling Quick Reference
 
-| Tool | Purpose | Config |
-|------|---------|--------|
-| **pnpm** | Package manager & workspace orchestration | [`pnpm-workspace.yaml`](pnpm-workspace.yaml) |
-| **turbo** | Task orchestration (build, test, lint, typecheck) | [`turbo.json`](turbo.json) |
-| **Biome** | Linting & formatting (no ESLint/Prettier) | [`biome.json`](biome.json) |
-| **tsup** | Package builds (CJS + ESM + .d.ts) | per-package `tsup.config.ts` |
-| **vitest** | Test runner | `vitest.config.ts` (root or per-package) |
-| **changesets** | Semantic versioning & changelog generation | [`.changeset/`](.changeset/) |
+| Tool           | Purpose                                           | Config                                       |
+| -------------- | ------------------------------------------------- | -------------------------------------------- |
+| **pnpm**       | Package manager & workspace orchestration         | [`pnpm-workspace.yaml`](pnpm-workspace.yaml) |
+| **turbo**      | Task orchestration (build, test, lint, typecheck) | [`turbo.json`](turbo.json)                   |
+| **Biome**      | Linting & formatting (no ESLint/Prettier)         | [`biome.json`](biome.json)                   |
+| **tsup**       | Package builds (CJS + ESM + .d.ts)                | per-package `tsup.config.ts`                 |
+| **vitest**     | Test runner                                       | `vitest.config.ts` (root or per-package)     |
+| **changesets** | Semantic versioning & changelog generation        | [`.changeset/`](.changeset/)                 |
 
 Common commands:
 
@@ -243,6 +249,7 @@ parameters:
 ## Related Repositories
 
 These agent skills are designed to be compatible with:
+
 - [classifier-evals](https://github.com/reaatech/classifier-evals)
 - [agent-eval-harness](https://github.com/reaatech/agent-eval-harness)
 
@@ -250,4 +257,4 @@ Skills can be shared across these repositories for consistency.
 
 ---
 
-*For detailed skill definitions, see the individual skill documentation in the `skills/` directory.*
+_For detailed skill definitions, see the individual skill documentation in the `skills/` directory._

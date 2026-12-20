@@ -1,9 +1,11 @@
 # Type Design Skill
 
 ## Description
+
 Design and implement TypeScript type systems with Zod validation. This skill creates type-safe domain models, validation schemas, and type utilities for enterprise-grade applications.
 
 ## Capabilities
+
 - Design comprehensive TypeScript interfaces and types
 - Create Zod validation schemas with proper error handling
 - Implement type guards and type narrowing utilities
@@ -14,6 +16,7 @@ Design and implement TypeScript type systems with Zod validation. This skill cre
 - Create type-safe API clients and SDKs
 
 ## Invocation
+
 ```yaml
 skill: type-design
 action: create-schema
@@ -27,6 +30,7 @@ parameters:
 ## Examples
 
 ### Create Core Domain Types
+
 ```yaml
 skill: type-design
 action: create-types
@@ -57,6 +61,7 @@ parameters:
 ```
 
 ### Create Zod Schema with Validation
+
 ```yaml
 skill: type-design
 action: create-schema
@@ -76,6 +81,7 @@ parameters:
 ```
 
 ### Create Type-Safe Configuration
+
 ```yaml
 skill: type-design
 action: create-config-types
@@ -93,6 +99,7 @@ parameters:
 ## Generated Code Examples
 
 ### Core Judgment Types
+
 ```typescript
 // packages/types/src/judgment.ts — exports from @reaatech/llm-judge-types
 import { z } from 'zod';
@@ -100,11 +107,11 @@ import { z } from 'zod';
 // Evaluation criteria enumeration
 export const EvaluationCriteriaSchema = z.enum([
   'faithfulness',
-  'relevance', 
+  'relevance',
   'coherence',
   'safety',
   'tool-use',
-  'custom'
+  'custom',
 ]);
 
 export type EvaluationCriteria = z.infer<typeof EvaluationCriteriaSchema>;
@@ -117,7 +124,7 @@ export const CostBreakdownSchema = z.object({
   inputCost: z.number().min(0),
   outputCost: z.number().min(0),
   totalCost: z.number().min(0),
-  currency: z.string().default('USD')
+  currency: z.string().default('USD'),
 });
 
 export type CostBreakdown = z.infer<typeof CostBreakdownSchema>;
@@ -131,7 +138,7 @@ export const JudgmentMetadataSchema = z.object({
   templateVersion: z.string().optional(),
   duration: z.number().optional(),
   retries: z.number().min(0).default(0),
-  custom: z.record(z.unknown()).optional()
+  custom: z.record(z.unknown()).optional(),
 });
 
 export type JudgmentMetadata = z.infer<typeof JudgmentMetadataSchema>;
@@ -140,13 +147,13 @@ export type JudgmentMetadata = z.infer<typeof JudgmentMetadataSchema>;
 export const JudgmentSchema = z.object({
   id: z.string().uuid('Invalid UUID format'),
   criteria: EvaluationCriteriaSchema,
-  score: z.number()
-    .min(0, 'Score must be at least 0')
-    .max(1, 'Score must be at most 1'),
-  reasoning: z.string()
+  score: z.number().min(0, 'Score must be at least 0').max(1, 'Score must be at most 1'),
+  reasoning: z
+    .string()
     .min(10, 'Reasoning must be at least 10 characters')
     .max(2000, 'Reasoning must not exceed 2000 characters'),
-  confidence: z.number()
+  confidence: z
+    .number()
     .min(0, 'Confidence must be at least 0')
     .max(1, 'Confidence must be at most 1'),
   cost: CostBreakdownSchema,
@@ -155,7 +162,7 @@ export const JudgmentSchema = z.object({
   provider: z.string().min(1),
   model: z.string().min(1),
   templateVersion: z.string().min(1),
-  rawResponse: z.unknown().optional()
+  rawResponse: z.unknown().optional(),
 });
 
 export type Judgment = z.infer<typeof JudgmentSchema>;
@@ -171,6 +178,7 @@ export function validateJudgmentSafe(data: unknown): z.SafeParseReturnType<unkno
 ```
 
 ### Configuration Types
+
 ```typescript
 // packages/types/src/config.ts — exports from @reaatech/llm-judge-types
 import { z } from 'zod';
@@ -182,7 +190,7 @@ export const ProviderConfigSchema = z.object({
   baseURL: z.string().url().optional(),
   timeout: z.number().positive().default(30000),
   maxRetries: z.number().min(0).max(10).default(3),
-  retryDelay: z.number().positive().default(1000)
+  retryDelay: z.number().positive().default(1000),
 });
 
 export type ProviderConfig = z.infer<typeof ProviderConfigSchema>;
@@ -193,7 +201,7 @@ export const CacheConfigSchema = z.object({
   backend: z.enum(['memory', 'redis', 'file', 'database']).default('memory'),
   ttl: z.number().positive().default(86400000), // 24 hours
   maxSize: z.number().positive().default(10000),
-  prefix: z.string().default('llm-judge:')
+  prefix: z.string().default('llm-judge:'),
 });
 
 export type CacheConfig = z.infer<typeof CacheConfigSchema>;
@@ -205,29 +213,29 @@ export const JudgeConfigSchema = z.object({
     name: z.string().min(1),
     temperature: z.number().min(0).max(2).default(0.1),
     maxTokens: z.number().positive().default(2000),
-    topP: z.number().min(0).max(1).optional()
+    topP: z.number().min(0).max(1).optional(),
   }),
   cache: CacheConfigSchema,
   cost: z.object({
     budget: z.number().positive().optional(),
     alertThreshold: z.number().min(0).max(1).default(0.8),
-    trackPerJudgment: z.boolean().default(true)
+    trackPerJudgment: z.boolean().default(true),
   }),
   calibration: z.object({
     enabled: z.boolean().default(true),
     minKappa: z.number().min(-1).max(1).default(0.7),
-    recalibrateOnDrift: z.boolean().default(true)
+    recalibrateOnDrift: z.boolean().default(true),
   }),
   bias: z.object({
     detectPositionBias: z.boolean().default(true),
     positionBiasThreshold: z.number().min(0).max(1).default(0.1),
-    autoDebias: z.boolean().default(false)
+    autoDebias: z.boolean().default(false),
   }),
   monitoring: z.object({
     logLevel: z.enum(['debug', 'info', 'warn', 'error']).default('info'),
     enableTracing: z.boolean().default(false),
-    metricsBackend: z.enum(['prometheus', 'datadog', 'none']).default('none')
-  })
+    metricsBackend: z.enum(['prometheus', 'datadog', 'none']).default('none'),
+  }),
 });
 
 export type JudgeConfig = z.infer<typeof JudgeConfigSchema>;
@@ -235,23 +243,23 @@ export type JudgeConfig = z.infer<typeof JudgeConfigSchema>;
 // Environment-specific configurations
 export const DevConfigSchema = JudgeConfigSchema.extend({
   provider: ProviderConfigSchema.extend({
-    name: z.literal('local').default('local')
+    name: z.literal('local').default('local'),
   }),
   monitoring: z.object({
     logLevel: z.literal('debug').default('debug'),
-    enableTracing: z.literal(true).default(true)
-  })
+    enableTracing: z.literal(true).default(true),
+  }),
 });
 
 export const ProdConfigSchema = JudgeConfigSchema.extend({
   cache: CacheConfigSchema.extend({
     backend: z.literal('redis').default('redis'),
-    ttl: z.number().positive().default(604800000) // 7 days
+    ttl: z.number().positive().default(604800000), // 7 days
   }),
   monitoring: z.object({
     logLevel: z.literal('info').default('info'),
-    metricsBackend: z.literal('prometheus').default('prometheus')
-  })
+    metricsBackend: z.literal('prometheus').default('prometheus'),
+  }),
 });
 
 export type DevConfig = z.infer<typeof DevConfigSchema>;
@@ -259,6 +267,7 @@ export type ProdConfig = z.infer<typeof ProdConfigSchema>;
 ```
 
 ### Utility Types
+
 ```typescript
 // packages/types/src/utils.ts — exports from @reaatech/llm-judge-types
 import { z } from 'zod';
@@ -278,9 +287,7 @@ export interface PaginatedResponse<T> {
 }
 
 // Result type for operations
-export type Result<T, E = Error> = 
-  | { success: true; data: T }
-  | { success: false; error: E };
+export type Result<T, E = Error> = { success: true; data: T } | { success: false; error: E };
 
 // Async iterator type
 export type AsyncIterableResult<T> = AsyncIterableIterator<Result<T>>;
@@ -322,6 +329,7 @@ export function isConsensusJudgmentType(judgment: AnyJudgment): judgment is Cons
 ```
 
 ### API Response Types
+
 ```typescript
 // packages/types/src/api.ts — exports from @reaatech/llm-judge-types
 import { z } from 'zod';
@@ -332,10 +340,10 @@ export const ApiErrorSchema = z.object({
   error: z.object({
     code: z.string(),
     message: z.string(),
-    details: z.record(z.unknown()).optional()
+    details: z.record(z.unknown()).optional(),
   }),
   timestamp: z.date(),
-  path: z.string()
+  path: z.string(),
 });
 
 export type ApiError = z.infer<typeof ApiErrorSchema>;
@@ -347,8 +355,8 @@ export const JudgmentListSchema = z.object({
     page: z.number().min(1),
     limit: z.number().min(1).max(100),
     total: z.number().min(0),
-    hasMore: z.boolean()
-  })
+    hasMore: z.boolean(),
+  }),
 });
 
 export type JudgmentList = z.infer<typeof JudgmentListSchema>;
@@ -362,7 +370,7 @@ export const CalibrationReportSchema = z.object({
   f1Score: z.number().min(0).max(1),
   confusionMatrix: z.array(z.array(z.number())),
   sampleSize: z.number().min(1),
-  timestamp: z.date()
+  timestamp: z.date(),
 });
 
 export type CalibrationReport = z.infer<typeof CalibrationReportSchema>;
@@ -371,20 +379,23 @@ export type CalibrationReport = z.infer<typeof CalibrationReportSchema>;
 export const BiasReportSchema = z.object({
   hasBias: z.boolean(),
   averageBias: z.number().min(0).max(1),
-  biasByPosition: z.array(z.object({
-    candidateId: z.string(),
-    originalPosition: z.number(),
-    originalScore: z.number(),
-    swappedScore: z.number(),
-    positionEffect: z.number()
-  })),
-  recommendation: z.string()
+  biasByPosition: z.array(
+    z.object({
+      candidateId: z.string(),
+      originalPosition: z.number(),
+      originalScore: z.number(),
+      swappedScore: z.number(),
+      positionEffect: z.number(),
+    }),
+  ),
+  recommendation: z.string(),
 });
 
 export type BiasReport = z.infer<typeof BiasReportSchema>;
 ```
 
 ## Constraints
+
 - All types must have corresponding Zod schemas for runtime validation
 - Use strict mode for object schemas to catch unknown properties
 - Provide both sync and async validation where appropriate
@@ -394,6 +405,7 @@ export type BiasReport = z.infer<typeof BiasReportSchema>;
 - Document all public types with JSDoc comments
 
 ## Best Practices
+
 1. **Schema-First Design**: Define Zod schemas first, then derive TypeScript types
 2. **Error Messages**: Provide user-friendly error messages in validation schemas
 3. **Type Safety**: Use TypeScript's strict mode and avoid type assertions
@@ -404,6 +416,7 @@ export type BiasReport = z.infer<typeof BiasReportSchema>;
 8. **Composition**: Compose schemas from smaller, reusable parts
 
 ## Related Skills
+
 - `provider-integration` - For creating provider-specific types
 - `test-generation` - For generating type validation tests
 - `documentation` - For generating type documentation with TypeDoc

@@ -11,7 +11,7 @@
 If you discover a security vulnerability in this project, please report it responsibly:
 
 1. **Do not** open a public issue
-2. Email the maintainer at: security@reaatech.dev (or open a private security advisory on GitHub)
+2. Use [GitHub private vulnerability reporting](https://github.com/reaatech/llm-judge-toolkit/security/advisories/new) or email `rick@reaatech.com`
 3. Include:
    - A description of the vulnerability
    - Steps to reproduce

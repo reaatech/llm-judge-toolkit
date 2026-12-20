@@ -47,17 +47,17 @@ providers + templates + engine + calibration + cache + infra  → cli
 
 Dependency edges confirmed from `package.json` files:
 
-| Package      | Depends on                                              |
-|-------------|---------------------------------------------------------|
-| types       | zod                                                     |
-| providers   | types, peerDeps: openai (optional), @anthropic-ai/sdk   |
-| templates   | types                                                   |
-| engine      | types, templates, cache                                 |
-| consensus   | types                                                   |
-| calibration | types, engine, infra, zod                               |
-| bias        | types, engine, templates                                |
-| cache       | types, templates                                        |
-| infra       | types, engine, templates, pino                          |
+| Package     | Depends on                                                     |
+| ----------- | -------------------------------------------------------------- |
+| types       | zod                                                            |
+| providers   | types, peerDeps: openai (optional), @anthropic-ai/sdk          |
+| templates   | types                                                          |
+| engine      | types, templates, cache                                        |
+| consensus   | types                                                          |
+| calibration | types, engine, infra, zod                                      |
+| bias        | types, engine, templates                                       |
+| cache       | types, templates                                               |
+| infra       | types, engine, templates, pino                                 |
 | cli         | types, providers, templates, engine, calibration, cache, infra |
 
 ## Package Details
@@ -103,6 +103,7 @@ All templates implement `JudgmentTemplate`: `name`, `version`, `criteria`, `buil
 - **`ToolUseTemplate`** (v1.0.0): Evaluates tool call selection and argument correctness.
 
 **Utility functions** (`utils.ts`):
+
 - `safeScore(value)` — Clamps to 0-1, defaults to 0.5 for NaN/null/undefined.
 - `cleanAndParse(response)` — Strips markdown code fences, then `JSON.parse`.
 - `parseFallback(response)` — Regex extract from score/rating patterns, low confidence (0.3), truncates reasoning to 2000 chars.
@@ -198,6 +199,7 @@ All strategies use a shared `computeAgreement()` helper based on score variance.
 `cli.ts` serves as both the `bin` entrypoint (`#!/usr/bin/env node`) and an exported module. The binary is `llm-judge`.
 
 **Helper functions exported for reuse:**
+
 - `parseArgs(argv)` — Simple `--key value` / `-k value` / `--no-cache` parser. Supports short flags: `-i` (input), `-o` (output), `-c` (criteria), `-p` (provider), `-m` (model), `-b` (base-url), `-n` (concurrency), `-h` (help).
 - `createProvider(args)` — Maps `openai`/`anthropic`/`local` to concrete provider instances using `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, or `LLM_JUDGE_API_KEY` env vars.
 - `createTemplate(criteria)` — Maps criteria string to template class.
@@ -330,17 +332,17 @@ interface ConsensusStrategy {
 
 ## Build System and Tooling
 
-| Tool | Purpose | Configuration |
-|------|---------|--------------|
-| **pnpm 10.22.0** | Package manager, workspace orchestration | `pnpm-workspace.yaml` (packages/*, examples/*) |
-| **Turborepo 2.5** | Task orchestration, caching | `turbo.json` — build depends on ^build, test depends on build |
-| **tsup 8.4** | Build tool (ESBuild-based) | Per-package: `tsup src/index.ts --format cjs,esm --dts --clean` |
-| **TypeScript 5.8** | Type checking | `tsconfig.json` — target ES2022, module NodeNext, strict, verbatimModuleSyntax |
-| **Biome 1.9** | Linting and formatting | `biome.json` — recommended rules + noExplicitAny + noNonNullAssertion, single quotes, trailing commas |
-| **Vitest 3.1** | Testing | Per-package `vitest run`, coverage via `@vitest/coverage-v8` |
-| **Changesets 2.28** | Versioning and changelog | `.changeset/config.json` with GitHub changelog generator |
-| **Zod 3.24** | Schema validation | Used in types, templates, calibration, cached throughout |
-| **Pino 9.6** | Structured logging | In infra package, `LOG_LEVEL` env, ISO timestamps |
+| Tool                | Purpose                                  | Configuration                                                                                         |
+| ------------------- | ---------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| **pnpm 10.22.0**    | Package manager, workspace orchestration | `pnpm-workspace.yaml` (packages/_, examples/_)                                                        |
+| **Turborepo 2.5**   | Task orchestration, caching              | `turbo.json` — build depends on ^build, test depends on build                                         |
+| **tsup 8.4**        | Build tool (ESBuild-based)               | Per-package: `tsup src/index.ts --format cjs,esm --dts --clean`                                       |
+| **TypeScript 5.8**  | Type checking                            | `tsconfig.json` — target ES2022, module NodeNext, strict, verbatimModuleSyntax                        |
+| **Biome 1.9**       | Linting and formatting                   | `biome.json` — recommended rules + noExplicitAny + noNonNullAssertion, single quotes, trailing commas |
+| **Vitest 3.1**      | Testing                                  | Per-package `vitest run`, coverage via `@vitest/coverage-v8`                                          |
+| **Changesets 2.28** | Versioning and changelog                 | `.changeset/config.json` with GitHub changelog generator                                              |
+| **Zod 3.24**        | Schema validation                        | Used in types, templates, calibration, cached throughout                                              |
+| **Pino 9.6**        | Structured logging                       | In infra package, `LOG_LEVEL` env, ISO timestamps                                                     |
 
 **tsconfig.typecheck.json** provides root-level type checking with path aliases mapping each `@reaatech/llm-judge-*` package to its `src/index.ts`:
 
@@ -367,6 +369,7 @@ checkout → pnpm setup → pnpm install --frozen-lockfile → pnpm build → pn
 ```
 
 Key patterns:
+
 - Unit tests with mocked providers and templates for isolated logic testing
 - `vitest run` in each package, with `test:coverage` using V8 coverage provider
 - Root-level `turbo run test` orchestration with build dependencies
@@ -379,15 +382,15 @@ Key patterns:
 
 ## Environment Variables
 
-| Variable | Used By | Default |
-|----------|---------|---------|
-| `OPENAI_API_KEY` | OpenAIProvider, ProviderFactory, CLI | — |
-| `ANTHROPIC_API_KEY` | AnthropicProvider, ProviderFactory, CLI | — |
-| `LLM_JUDGE_PROVIDER` | ProviderFactory.fromEnv() | `openai` |
-| `LLM_JUDGE_API_KEY` | ProviderFactory.fromEnv(), CLI | — |
-| `LLM_JUDGE_BASE_URL` | ProviderFactory.fromEnv() | — |
-| `LLM_JUDGE_TIMEOUT` | ProviderFactory.fromEnv() | — |
-| `LOG_LEVEL` | Pino logger (infra) | `info` |
+| Variable             | Used By                                 | Default  |
+| -------------------- | --------------------------------------- | -------- |
+| `OPENAI_API_KEY`     | OpenAIProvider, ProviderFactory, CLI    | —        |
+| `ANTHROPIC_API_KEY`  | AnthropicProvider, ProviderFactory, CLI | —        |
+| `LLM_JUDGE_PROVIDER` | ProviderFactory.fromEnv()               | `openai` |
+| `LLM_JUDGE_API_KEY`  | ProviderFactory.fromEnv(), CLI          | —        |
+| `LLM_JUDGE_BASE_URL` | ProviderFactory.fromEnv()               | —        |
+| `LLM_JUDGE_TIMEOUT`  | ProviderFactory.fromEnv()               | —        |
+| `LOG_LEVEL`          | Pino logger (infra)                     | `info`   |
 
 ## Security Considerations
 

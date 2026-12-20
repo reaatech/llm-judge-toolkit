@@ -56,46 +56,46 @@ const results = await processor.process(items);
 
 ### CostTracker
 
-| Export | Description |
-|--------|-------------|
-| `constructor({budget?, eventBus?})` | Create a tracker with optional budget and event bus |
-| `track(judgment)` | Record judgment cost (throws BudgetExceededError if over limit) |
-| `getTotalCost()` | Sum of all tracked costs |
-| `getPeriodCost()` | Cost within the current period window |
-| `getCostByCriteria()` | Cost filtered by evaluation criteria |
-| `getCostByProvider()` | Cost filtered by provider name |
-| `getCostByModel()` | Cost filtered by model name |
-| `generateReport()` | Full cost report with breakdowns |
+| Export                              | Description                                                     |
+| ----------------------------------- | --------------------------------------------------------------- |
+| `constructor({budget?, eventBus?})` | Create a tracker with optional budget and event bus             |
+| `track(judgment)`                   | Record judgment cost (throws BudgetExceededError if over limit) |
+| `getTotalCost()`                    | Sum of all tracked costs                                        |
+| `getPeriodCost()`                   | Cost within the current period window                           |
+| `getCostByCriteria()`               | Cost filtered by evaluation criteria                            |
+| `getCostByProvider()`               | Cost filtered by provider name                                  |
+| `getCostByModel()`                  | Cost filtered by model name                                     |
+| `generateReport()`                  | Full cost report with breakdowns                                |
 
 ### BatchProcessor
 
-| Export | Description |
-|--------|-------------|
+| Export                                                       | Description                                                |
+| ------------------------------------------------------------ | ---------------------------------------------------------- |
 | `constructor({engine, concurrency?, onProgress?, onError?})` | Create with engine, concurrency (default 3), and callbacks |
-| `process(items[])` | Evaluate all items, return BatchResult[] |
-| `processWithRetry(items[], options?)` | Process with automatic retries on transient errors |
+| `process(items[])`                                           | Evaluate all items, return BatchResult[]                   |
+| `processWithRetry(items[], options?)`                        | Process with automatic retries on transient errors         |
 
 ### MetricsCollector
 
-| Export | Description |
-|--------|-------------|
-| `recordJudgment()` | Record a single judgment |
-| `recordCacheHit()` | Increment cache hit counter |
-| `recordCacheMiss()` | Increment cache miss counter |
-| `recordFailure()` | Increment failure counter |
-| `snapshot()` | Return MetricsSnapshot with all current values |
-| `reset()` | Reset all counters to zero |
+| Export              | Description                                    |
+| ------------------- | ---------------------------------------------- |
+| `recordJudgment()`  | Record a single judgment                       |
+| `recordCacheHit()`  | Increment cache hit counter                    |
+| `recordCacheMiss()` | Increment cache miss counter                   |
+| `recordFailure()`   | Increment failure counter                      |
+| `snapshot()`        | Return MetricsSnapshot with all current values |
+| `reset()`           | Reset all counters to zero                     |
 
 ### Logging Helpers
 
-| Export | Description |
-|--------|-------------|
-| `logger` | Raw Pino instance |
-| `logJudgment()` | Log a completed judgment with duration |
-| `logError()` | Log an error with optional context |
-| `logCacheHit()` | Log a cache hit event |
-| `logCacheMiss()` | Log a cache miss event |
-| `logBudgetExceeded()` | Log when budget threshold is exceeded |
+| Export                | Description                            |
+| --------------------- | -------------------------------------- |
+| `logger`              | Raw Pino instance                      |
+| `logJudgment()`       | Log a completed judgment with duration |
+| `logError()`          | Log an error with optional context     |
+| `logCacheHit()`       | Log a cache hit event                  |
+| `logCacheMiss()`      | Log a cache miss event                 |
+| `logBudgetExceeded()` | Log when budget threshold is exceeded  |
 
 ## Related Packages
 
