@@ -1,5 +1,16 @@
 # @reaatech/llm-judge-templates
 
+## 0.2.0
+
+### Minor Changes
+
+- [#120](https://github.com/reaatech/llm-judge-toolkit/pull/120) [`ee034f0`](https://github.com/reaatech/llm-judge-toolkit/commit/ee034f008846042a7592702f145c261f838d01fb) Thanks [@reaatech](https://github.com/reaatech)! - Modernize the judge toolkit toolchain and dependencies. Add secure CI, OIDC provenance publishing, GitHub Packages mirroring, strict audits, and packed-package verification.
+
+### Patch Changes
+
+- Updated dependencies [[`ee034f0`](https://github.com/reaatech/llm-judge-toolkit/commit/ee034f008846042a7592702f145c261f838d01fb)]:
+  - @reaatech/llm-judge-types@0.2.0
+
 ## 0.1.1
 
 ### Patch Changes

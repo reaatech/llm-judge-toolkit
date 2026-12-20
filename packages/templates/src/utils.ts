@@ -16,8 +16,17 @@ export function cleanAndParse(response: string): Record<string, unknown> {
 }
 
 export function parseFallback(response: string): ParsedJudgment {
-  const scoreMatch = response.match(/(?:score|rating)\D*?([01]?\.?\d+)/i);
-  const rawScore = scoreMatch ? Number.parseFloat(scoreMatch[1] ?? '') : 0.5;
+  const lower = response.toLowerCase();
+  const scoreIndex = lower.indexOf('score');
+  const ratingIndex = lower.indexOf('rating');
+  const keywordIndex =
+    scoreIndex < 0 ? ratingIndex : ratingIndex < 0 ? scoreIndex : Math.min(scoreIndex, ratingIndex);
+  let rawScore = 0.5;
+  if (keywordIndex >= 0) {
+    const candidate = response.slice(keywordIndex, keywordIndex + 80);
+    const numberMatch = candidate.match(/\d*\.?\d+/);
+    if (numberMatch) rawScore = Number.parseFloat(numberMatch[0]);
+  }
   const score = Number.isNaN(rawScore) ? 0.5 : Math.max(0, Math.min(1, rawScore));
 
   return {

@@ -1,6 +1,6 @@
 {
   "name": "@reaatech/llm-judge-cli",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "CLI for LLM Judge Toolkit — evaluate and calibrate commands",
   "license": "MIT",
   "author": "Rick Somers <rick@reaatech.com> (https://reaatech.com)",
